@@ -5,6 +5,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native'
 import { useTheme } from '../stores/themeStore'
@@ -26,6 +27,8 @@ type Props = CompositeScreenProps<
 
 export default function HomeScreen({ navigation }: Props) {
   const colors = useTheme()
+  const { width: windowWidth } = useWindowDimensions()
+  const cardWidth = Math.floor((windowWidth - spacing.lg * 2 - spacing.md) / 2)
   const [categories, setCategories] = useState<Category[]>([])
   const [featured, setFeatured] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
@@ -124,6 +127,12 @@ export default function HomeScreen({ navigation }: Props) {
             <ProductCard
               key={product.id}
               product={product}
+              style={{
+                width: cardWidth,
+                flexBasis: cardWidth,
+                flexGrow: 0,
+                flexShrink: 0,
+              }}
               onPress={id => navigation.navigate('ProductDetail', { productId: id })}
             />
           ))}

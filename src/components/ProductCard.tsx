@@ -1,5 +1,13 @@
 import React from 'react'
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native'
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native'
 import { useTheme } from '../stores/themeStore'
 import { radius, spacing, typography } from '../theme'
 import type { Product } from '../api/types'
@@ -7,9 +15,10 @@ import type { Product } from '../api/types'
 interface ProductCardProps {
   product: Product
   onPress?: (id: number) => void
+  style?: StyleProp<ViewStyle>
 }
 
-export function ProductCard({ product, onPress }: ProductCardProps) {
+export function ProductCard({ product, onPress, style }: ProductCardProps) {
   const colors = useTheme()
 
   const hasSale = product.salePrice !== null && product.salePrice < product.price
@@ -24,6 +33,7 @@ export function ProductCard({ product, onPress }: ProductCardProps) {
       style={({ pressed }) => [
         styles.card,
         { backgroundColor: colors.card, borderColor: colors.border },
+        style,
         pressed && styles.pressed,
       ]}>
       <View style={[styles.imageWrap, { backgroundColor: colors.surface }]}>
